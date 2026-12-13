@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+          initial-scale=1.0,
+          viewport-fit=cover">
+
+    <meta name="theme-color" content="#090a0c">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent">
+
+    <meta name="description"
+          content="Vision House - Centre de contrôle
+          stratégique et opérationnel.">
+
+    <title>
+        {% block title %}
+        Vision House - Centre de contrôle
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    {% block head %}{% endblock %}
+
+</head>
+
+<body class="{% if session.get('user') %}authenticated{% else %}guest{% endif %}">
+
+    <!-- =====================================
+         BIBLIOTHEQUE DES ICONES
+    ====================================== -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         style="display:none"
+         aria-hidden="true">
+
+        <symbol id="icon-home" viewBox="0 0 24 24">
+            <path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>
+        </symbol>
+
+        <symbol id="icon-task" viewBox="0 0 24 24">
+            <rect x="4" y="3" width="16" height="18" rx="2"/>
+            <path d="M8 9L10 11L16 6M8 16H16"/>
+        </symbol>
+
+        <symbol id="icon-product" viewBox="0 0 24 24">
+            <path d="M4 5L8 3L12 6L16 3L20 5L23 10L18 13V22H6V13L1 10Z"/>
+        </symbol>
+
+        <symbol id="icon-stock" viewBox="0 0 24 24">
+            <path d="M3 7L12 2L21 7V17L12 22L3 17Z"/>
+            <path d="M3 7L12 12L21 7M12 12V22M7 4L17 10"/>
+        </symbol>
+
+        <symbol id="icon-truck" viewBox="0 0 24 24">
+            <path d="M2 5H15V17H2ZM15 9H19L22 13V17H15"/>
+            <circle cx="6" cy="18" r="2"/>
+            <circle cx="18" cy="18" r="2"/>
+        </symbol>
+
+        <symbol id="icon-video" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="14" height="14" rx="2"/>
+            <path d="M16 10L22 6V18L16 14Z"/>
+        </symbol>
+
+        <symbol id="icon-wallet" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="15" rx="3"/>
+            <path d="M22 10H15V15H22M17 12.5H18"/>
+        </symbol>
+
+        <symbol id="icon-note" viewBox="0 0 24 24">
+            <rect x="4" y="3" width="16" height="18" rx="2"/>
+            <path d="M8 8H16M8 12H16M8 16H13"/>
+        </symbol>
+
+        <symbol id="icon-history" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 6V12L16 15"/>
+        </symbol>
+
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <path d="M3 6H21M3 12H21M3 18H21"/>
+        </symbol>
+
+        <symbol id="icon-close" viewBox="0 0 24 24">
+            <path d="M5 5L19 19M19 5L5 19"/>
+        </symbol>
+
+        <symbol id="icon-logout" viewBox="0 0 24 24">
+            <path d="M10 3H3V21H10M9 12H22M17 7L22 12L17 17"/>
+        </symbol>
+
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 22V19C4 11 20 11 20 19V22"/>
+        </symbol>
+
+    </svg>
+
+    {% if session.get('user') %}
+
+    <!-- =====================================
+         MENU LATERAL
+    ====================================== -->
+
+    <div id="menu-overlay"
+         class="menu-overlay"
+         hidden>
+    </div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">VH</div>
+
+            <div class="brand-text">
+                <strong>VISION HOUSE</strong>
+                <span>Centre de contrôle</span>
+            </div>
+
+            <button type="button"
+                    class="icon-button mobile-only"
+                    id="close-menu"
+                    aria-label="Fermer le menu">
+
+                <svg class="icon">
+                    <use href="#icon-close"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+        <div class="sidebar-caption">
+            ESPACE DE TRAVAIL
+        </div>
+
+        <nav class="sidebar-nav"
+             aria-label="Navigation principale">
+
+            <a href="/#accueil" data-section="accueil">
+                <svg class="icon">
+                    <use href="#icon-home"/>
+                </svg>
+                Tableau de bord
+            </a>
+
+            <a href="/#missions" data-section="missions">
+                <svg class="icon">
+                    <use href="#icon-task"/>
+                </svg>
+                Missions
+            </a>
+
+            <div class="sidebar-caption">
+                COMMERCE ET LOGISTIQUE
+            </div>
+
+            <a href="/#produits" data-section="produits">
+                <svg class="icon">
+                    <use href="#icon-product"/>
+                </svg>
+                Catalogue produits
+            </a>
+
+            <a href="/#commandes" data-section="commandes">
+                <svg class="icon">
+                    <use href="#icon-truck"/>
+                </svg>
+                Commandes et importations
+            </a>
+
+            <a href="/#stocks" data-section="stocks">
+                <svg class="icon">
+                    <use href="#icon-stock"/>
+                </svg>
+                Gestion des stocks
+            </a>
+
+            <a href="/#ventes" data-section="ventes">
+                <svg class="icon">
+                    <use href="#icon-video"/>
+                </svg>
+                Lives et ventes
+            </a>
+
+            <div class="sidebar-caption">
+                DIRECTION ET COLLABORATION
+            </div>
+
+            <a href="/#finances" data-section="finances">
+                <svg class="icon">
+                    <use href="#icon-wallet"/>
+                </svg>
+                Finances
+            </a>
+
+            <a href="/#notes" data-section="notes">
+                <svg class="icon">
+                    <use href="#icon-note"/>
+                </svg>
+                Notes et idées
+            </a>
+
+            <a href="/#activite" data-section="activite">
+                <svg class="icon">
+                    <use href="#icon-history"/>
+                </svg>
+                Journal d'activité
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="founder-profile">
+
+                <div class="avatar">
+                    {{ session.get('user', 'VH')[0]|upper }}
+                </div>
+
+                <div class="profile-text">
+                    <strong>{{ session.get('user') }}</strong>
+                    <span>Fondateur</span>
+                </div>
+
+            </div>
+
+            <form method="POST" action="/logout">
+
+                <input type="hidden"
+                       name="csrf"
+                       value="{{ session.get('csrf') }}">
+
+                <button type="submit"
+                        class="logout-button">
+
+                    <svg class="icon">
+                        <use href="#icon-logout"/>
+                    </svg>
+
+                    Déconnexion
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================
+         EN-TETE RESPONSIVE
+    ====================================== -->
+
+    <div class="app-shell">
+
+        <header class="topbar">
+
+            <div class="topbar-brand">
+
+                <div class="brand-logo mobile-only">
+                    VH
+                </div>
+
+                <div>
+                    <strong>VISION HOUSE</strong>
+                    <span>Centre de contrôle</span>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <span class="connection-status"
+                      id="connection-status"
+                      role="status">
+
+                    <span class="status-dot"></span>
+                    <span id="connection-label">
+                        En ligne
+                    </span>
+
+                </span>
+
+                <button type="button"
+                        id="open-menu"
+                        class="icon-button mobile-only"
+                        aria-label="Ouvrir le menu"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <svg class="icon">
+                        <use href="#icon-menu"/>
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </header>
+
+    {% endif %}
+
+    <!-- =====================================
+         CONTENU PRINCIPAL
+    ====================================== -->
+
+    <main class="main-content" id="main-content">
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                <div class="flash-container"
+                     role="status"
+                     aria-live="polite">
+
+                    {% for message in messages %}
+
+                        <div class="flash-message">
+
+                            <span>{{ message }}</span>
+
+                            <button type="button"
+                                    class="flash-close"
+                                    aria-label="Fermer le message">
+
+                                &times;
+
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    {% if session.get('user') %}
+
+        <footer class="desktop-footer">
+
+            <span>VISION HOUSE</span>
+
+            <span>
+                Une vision commune.
+                Des résultats mesurables.
+            </span>
+
+            <span>Version 0.1</span>
+
+        </footer>
+
+    </div>
+
+    <!-- =====================================
+         NAVIGATION MOBILE INFERIEURE
+    ====================================== -->
+
+    <nav class="bottom-nav"
+         aria-label="Navigation mobile">
+
+        <a href="/#accueil" data-section="accueil">
+
+            <svg class="icon">
+                <use href="#icon-home"/>
+            </svg>
+
+            <span>Accueil</span>
+
+        </a>
+
+        <a href="/#missions" data-section="missions">
+
+            <svg class="icon">
+                <use href="#icon-task"/>
+            </svg>
+
+            <span>Missions</span>
+
+        </a>
+
+        <a href="/#stocks" data-section="stocks">
+
+            <svg class="icon">
+                <use href="#icon-stock"/>
+            </svg>
+
+            <span>Stocks</span>
+
+        </a>
+
+        <a href="/#ventes" data-section="ventes">
+
+            <svg class="icon">
+                <use href="#icon-video"/>
+            </svg>
+
+            <span>Ventes</span>
+
+        </a>
+
+        <button type="button"
+                id="bottom-menu"
+                aria-label="Plus de fonctionnalités"
+                aria-controls="sidebar"
+                aria-expanded="false">
+
+            <svg class="icon">
+                <use href="#icon-menu"/>
+            </svg>
+
+            <span>Plus</span>
+
+        </button>
+
+    </nav>
+
+    {% endif %}
+
+    <!-- =====================================
+         INTERACTIONS DE L'APPLICATION
+    ====================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const sidebar = document.getElementById("sidebar");
+            const overlay = document.getElementById("menu-overlay");
+            const openButton = document.getElementById("open-menu");
+            const closeButton = document.getElementById("close-menu");
+            const bottomButton = document.getElementById("bottom-menu");
+
+            let previousFocus = null;
+
+            // OUVERTURE DU MENU MOBILE
+
+            function openMenu() {
+
+                if (!sidebar || !overlay) return;
+
+                previousFocus = document.activeElement;
+
+                sidebar.classList.add("is-open");
+
+                overlay.hidden = false;
+
+                document.body.classList.add("menu-open");
+
+                if (openButton) {
+                    openButton.setAttribute("aria-expanded", "true");
+                }
+
+                if (bottomButton) {
+                    bottomButton.setAttribute("aria-expanded", "true");
+                }
+
+                if (closeButton) {
+                    closeButton.focus();
+                }
+
+            }
+
+            // FERMETURE DU MENU MOBILE
+
+            function closeMenu() {
+
+                if (!sidebar || !overlay) return;
+
+                sidebar.classList.remove("is-open");
+
+                overlay.hidden = true;
+
+                document.body.classList.remove("menu-open");
+
+                if (openButton) {
+                    openButton.setAttribute("aria-expanded", "false");
+                }
+
+                if (bottomButton) {
+                    bottomButton.setAttribute("aria-expanded", "false");
+                }
+
+                if (previousFocus) {
+                    previousFocus.focus();
+                    previousFocus = null;
+                }
+
+            }
+
+            if (openButton) {
+                openButton.addEventListener("click", openMenu);
+            }
+
+            if (bottomButton) {
+                bottomButton.addEventListener("click", openMenu);
+            }
+
+            if (closeButton) {
+                closeButton.addEventListener("click", closeMenu);
+            }
+
+            if (overlay) {
+                overlay.addEventListener("click", closeMenu);
+            }
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    closeMenu();
+                }
+
+            });
+
+            window.addEventListener("resize", function () {
+
+                if (window.innerWidth >= 1024) {
+                    closeMenu();
+                }
+
+            });
+
+            // NAVIGATION ACTIVE
+
+            function updateNavigation() {
+
+                const section = window.location.hash
+                    .replace("#", "") || "accueil";
+
+                document.querySelectorAll("[data-section]")
+                    .forEach(function (link) {
+
+                        const active =
+                            link.dataset.section === section;
+
+                        link.classList.toggle("active", active);
+
+                        if (active) {
+
+                            link.setAttribute(
+                                "aria-current",
+                                "location"
+                            );
+
+                        } else {
+
+                            link.removeAttribute("aria-current");
+
+                        }
+
+                    });
+
+            }
+
+            document.querySelectorAll(".sidebar-nav a")
+                .forEach(function (link) {
+
+                    link.addEventListener("click", closeMenu);
+
+                });
+
+            window.addEventListener(
+                "hashchange",
+                updateNavigation
+            );
+
+            updateNavigation();
+
+            // FERMETURE DES NOTIFICATIONS
+
+            document.querySelectorAll(".flash-close")
+                .forEach(function (button) {
+
+                    button.addEventListener("click", function () {
+
+                        const message =
+                            button.closest(".flash-message");
+
+                        if (message) {
+                            message.remove();
+                        }
+
+                    });
+
+                });
+
+            // ETAT DE LA CONNEXION INTERNET
+
+            function updateConnection() {
+
+                const status =
+                    document.getElementById("connection-status");
+
+                const label =
+                    document.getElementById("connection-label");
+
+                if (!status || !label) return;
+
+                const online = navigator.onLine;
+
+                status.classList.toggle("offline", !online);
+
+                label.textContent = online
+                    ? "En ligne"
+                    : "Hors ligne";
+
+            }
+
+            window.addEventListener("online", updateConnection);
+
+            window.addEventListener("offline", updateConnection);
+
+            updateConnection();
+
+        });
+
+    </script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

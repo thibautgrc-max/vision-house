@@ -1,0 +1,55 @@
+# VISION HOUSE - CENTRE DE CONTROLE
+
+# Environnements Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Variables confidentielles
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Bases de donnees
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+instance/
+data/
+
+# Documents et sauvegardes
+uploads/
+backups/
+exports/
+
+# Journaux
+*.log
+logs/
+
+# Tests et fichiers temporaires
+.pytest_cache/
+.coverage
+htmlcov/
+.cache/
+*.tmp
+
+# Editeurs de code
+.vscode/
+.idea/
+
+# Fichiers systeme
+.DS_Store
+Thumbs.db
+
+# Dependances et compilation
+node_modules/
+dist/
+build/
+*.egg-info/

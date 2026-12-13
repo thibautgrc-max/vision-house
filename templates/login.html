@@ -1,0 +1,496 @@
+{% extends "base.html" %}
+
+{% block title %}
+Connexion | Vision House
+{% endblock %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <!-- IDENTITE VISION HOUSE -->
+
+        <header class="login-brand">
+
+            <div class="login-logo">VH</div>
+
+            <h1>VISION HOUSE</h1>
+
+            <p class="login-subtitle">
+                CENTRE DE CONTRÔLE
+            </p>
+
+            <div class="login-divider"></div>
+
+            <p class="login-ambition">
+                Construisons l'avenir du shopping.
+            </p>
+
+        </header>
+
+        <!-- ESPACE DE CONNEXION -->
+
+        <section class="login-card">
+
+            <div class="login-heading">
+
+                <span class="eyebrow">
+                    ACCÈS PRIVÉ
+                </span>
+
+                <h2>Espace fondateurs</h2>
+
+                <p>
+                    Retrouvez vos missions, vos produits,
+                    vos performances et votre stratégie.
+                </p>
+
+            </div>
+
+            <!-- SELECTION DU FONDATEUR -->
+
+            <div class="founder-selection">
+
+                <button type="button"
+                        class="founder-option"
+                        data-founder="Thibaut"
+                        aria-pressed="false">
+
+                    <span class="founder-avatar">
+                        T
+                    </span>
+
+                    <strong>Thibaut</strong>
+
+                    <small>Fondateur</small>
+
+                </button>
+
+                <button type="button"
+                        class="founder-option"
+                        data-founder="Colin"
+                        aria-pressed="false">
+
+                    <span class="founder-avatar">
+                        C
+                    </span>
+
+                    <strong>Colin</strong>
+
+                    <small>Fondateur</small>
+
+                </button>
+
+            </div>
+
+            <!-- FORMULAIRE SECURISE -->
+
+            <form method="POST"
+                  action="{{ url_for('login') }}"
+                  class="login-form"
+                  id="login-form">
+
+                <input type="hidden"
+                       name="csrf"
+                       value="{{ session.get('csrf') }}">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Identifiant
+                    </label>
+
+                    <div class="input-with-icon">
+
+                        <svg class="icon">
+                            <use href="#icon-user"/>
+                        </svg>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Votre prénom"
+                               autocomplete="username"
+                               autocapitalize="words"
+                               spellcheck="false"
+                               maxlength="80"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- MOT DE PASSE -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Mot de passe
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Votre mot de passe"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                id="toggle-password"
+                                class="password-toggle"
+                                aria-label="Afficher le mot de passe"
+                                aria-pressed="false">
+
+                            Afficher
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- PREMIERE CONNEXION -->
+
+                <details class="invite-section"
+                         id="invite-section">
+
+                    <summary>
+                        Première connexion ?
+                    </summary>
+
+                    <div class="invite-content">
+
+                        <p>
+                            Pour créer votre compte fondateur,
+                            sélectionnez votre prénom,
+                            choisissez un mot de passe
+                            d'au moins 12 caractères et
+                            renseignez votre code d'invitation.
+                        </p>
+
+                        <div class="form-group">
+
+                            <label for="invite">
+                                Code d'invitation
+                            </label>
+
+                            <input type="password"
+                                   id="invite"
+                                   name="invite"
+                                   placeholder="Code confidentiel"
+                                   autocomplete="off">
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+                <!-- BOUTON DE CONNEXION -->
+
+                <button type="submit"
+                        class="primary-button login-submit"
+                        id="login-submit">
+
+                    <span id="submit-label">
+                        Accéder au centre de contrôle
+                    </span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </form>
+
+            <!-- CONFIDENTIALITE -->
+
+            <div class="login-security">
+
+                <svg class="security-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M12 2L21 6V12C21 17 17 21 12 23C7 21 3 17 3 12V6Z"/>
+
+                    <path d="M8 12L11 15L16 9"/>
+
+                </svg>
+
+                <span>
+                    Accès réservé aux fondateurs
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- VISION STRATEGIQUE -->
+
+        <section class="login-vision">
+
+            <span class="eyebrow">
+                NOTRE VISION
+            </span>
+
+            <div class="vision-branches">
+
+                <span>Vêtements</span>
+
+                <span>Maison</span>
+
+                <span>Technologie</span>
+
+            </div>
+
+            <blockquote>
+
+                Notre ambition est immense.
+                Notre exécution doit être méthodique.
+
+            </blockquote>
+
+        </section>
+
+        <footer class="login-footer">
+
+            <strong>VISION HOUSE</strong>
+
+            <p>
+                Une vision commune.
+                Des résultats mesurables.
+            </p>
+
+            <small>
+                Infrastructure interne · Version 0.1
+            </small>
+
+        </footer>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const nameInput =
+                document.getElementById("name");
+
+            const passwordInput =
+                document.getElementById("password");
+
+            const togglePassword =
+                document.getElementById("toggle-password");
+
+            const loginForm =
+                document.getElementById("login-form");
+
+            const submitButton =
+                document.getElementById("login-submit");
+
+            const submitLabel =
+                document.getElementById("submit-label");
+
+            const inviteSection =
+                document.getElementById("invite-section");
+
+            const inviteInput =
+                document.getElementById("invite");
+
+            const founderButtons =
+                document.querySelectorAll(".founder-option");
+
+            // ==================================
+            // SELECTION DU FONDATEUR
+            // ==================================
+
+            function updateFounderSelection() {
+
+                founderButtons.forEach(function (button) {
+
+                    const selected =
+                        button.dataset.founder ===
+                        nameInput.value.trim();
+
+                    button.classList.toggle(
+                        "selected",
+                        selected
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(selected)
+                    );
+
+                });
+
+            }
+
+            founderButtons.forEach(function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        nameInput.value =
+                            button.dataset.founder;
+
+                        updateFounderSelection();
+
+                        passwordInput.focus();
+
+                    }
+                );
+
+            });
+
+            nameInput.addEventListener(
+                "input",
+                updateFounderSelection
+            );
+
+            updateFounderSelection();
+
+            // ==================================
+            // AFFICHAGE DU MOT DE PASSE
+            // ==================================
+
+            togglePassword.addEventListener(
+                "click",
+                function () {
+
+                    const visible =
+                        passwordInput.type === "password";
+
+                    passwordInput.type =
+                        visible ? "text" : "password";
+
+                    togglePassword.textContent =
+                        visible ? "Masquer" : "Afficher";
+
+                    togglePassword.setAttribute(
+                        "aria-pressed",
+                        String(visible)
+                    );
+
+                    togglePassword.setAttribute(
+                        "aria-label",
+                        visible
+                            ? "Masquer le mot de passe"
+                            : "Afficher le mot de passe"
+                    );
+
+                }
+            );
+
+            // ==================================
+            // MODE PREMIERE CONNEXION
+            // ==================================
+
+            function updateInviteMode() {
+
+                const registering = inviteSection.open;
+
+                passwordInput.autocomplete =
+                    registering
+                        ? "new-password"
+                        : "current-password";
+
+                passwordInput.minLength =
+                    registering ? 12 : 1;
+
+                inviteInput.required = registering;
+
+                if (!registering) {
+
+                    inviteInput.value = "";
+
+                }
+
+                submitLabel.textContent =
+                    registering
+                        ? "Créer mon compte fondateur"
+                        : "Accéder au centre de contrôle";
+
+            }
+
+            inviteSection.addEventListener(
+                "toggle",
+                updateInviteMode
+            );
+
+            updateInviteMode();
+
+            // ==================================
+            // PREVENTION DES DOUBLES ENVOIS
+            // ==================================
+
+            loginForm.addEventListener(
+                "submit",
+                function (event) {
+
+                    nameInput.value =
+                        nameInput.value.trim();
+
+                    if (!loginForm.checkValidity()) {
+
+                        event.preventDefault();
+
+                        loginForm.reportValidity();
+
+                        return;
+
+                    }
+
+                    submitButton.disabled = true;
+
+                    submitLabel.textContent =
+                        "Connexion en cours...";
+
+                    submitButton.classList.add(
+                        "loading"
+                    );
+
+                }
+            );
+
+            // REACTIVATION APRES RETOUR NAVIGATEUR
+
+            window.addEventListener(
+                "pageshow",
+                function () {
+
+                    submitButton.disabled = false;
+
+                    submitButton.classList.remove(
+                        "loading"
+                    );
+
+                    updateInviteMode();
+
+                    updateFounderSelection();
+
+                }
+            );
+
+        }
+    );
+
+</script>
+
+{% endblock %}
